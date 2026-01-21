@@ -18,3 +18,75 @@
 //  Program Specifications:
 
 // Sample Data
+const courseInfo = {
+  id: 101,
+  name: "Introduction to Programming",
+};
+const assignmentGroup = {
+  id: 201,
+  name: "Fundamentals of Programming",
+  course_id: 101,
+  group_weight: 25,
+  assignments: [
+    {
+      id: 1,
+      name: "Declare a Variable",
+      due_at: "2023-01-25",
+      points_possible: 50
+    },
+    {
+      id: 2,
+      name: "Write a Function",
+      due_at: "2023-02-27",
+      points_possible: 150
+    },
+    {
+      id: 3,
+      name: "Code the World",
+      due_at: "3156-11-15",
+      points_possible: 500
+    }
+  ]
+};
+const learnerSubmissions = [
+  {
+    learner_id: 301,
+    assignment_id: 1,
+    submission: {
+      submitted_at: "2023-01-24",
+        score: 45
+    }
+  },
+  {
+    learner_id: 301,
+    assignment_id: 2,
+    submission: {
+      submitted_at: "2023-02-26",
+        score: 130
+    }
+  },
+  {
+    learner_id: 302,
+    assignment_id: 1,
+    submission: {
+      submitted_at: "2023-01-24",
+        score: 45
+    }
+  },
+  {
+    learner_id: 302,
+    assignment_id: 2,
+    submission: {
+      submitted_at: "2023-02-26",
+        score: 130
+    }
+  },
+  {
+    learner_id: 302,
+    assignment_id: 3,
+    submission: {
+        submitted_at: "3156-11-16",
+        score: 450
+    }
+  }
+];
