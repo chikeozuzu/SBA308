@@ -91,3 +91,61 @@ const learnerSubmissions = [
   }
 ];
 // Main Function
+function getLearnerData(courseInfo, assignmentGroup, learnerSubmissions) {
+  const results = [];
+  const currentDate = new Date();
+    try {
+    // Validate AssignmentGroup course_id
+    if (assignmentGroup.course_id !== courseInfo.id) {
+      throw new Error("Invalid input: AssignmentGroup does not belong to the specified CourseInfo.");
+    }
+    // Create a map for quick assignment lookup
+    const assignmentMap = new Map();
+    assignmentGroup.assignments.forEach(assignment => {
+      assignmentMap.set(assignment.id, assignment);
+    });
+    // Process each learner submission
+    const learnerMap = new Map();
+    learnerSubmissions.forEach(submission => {
+      const assignment = assignmentMap.get(submission.assignment_id);
+      if (!assignment) return;
+        const dueDate = new Date(assignment.due_at);
+        const submittedDate = new Date(submission.submission.submitted_at);
+        const isLate = submittedDate > dueDate;
+        const score = isLate ? submission.submission.score * 0.9 : submission.submission.score;
+        const learner = learnerMap.get(submission.learner_id) || {
+          id: submission.learner_id,
+          scores: {}
+        };
+        learner.scores[assignment.id] = score;
+        learnerMap.set(submission.learner_id, learner);
+    });
+    // Calculate averages and build results
+    learnerMap.forEach(learner => {
+      let totalScore = 0;
+      let totalPointsPossible = 0;
+      Object.entries(learner.scores).forEach(([assignmentId, score]) => {
+        const assignment = assignmentMap.get(parseInt(assignmentId));
+        if (assignment && new Date(assignment.due_at) > currentDate) {
+          totalScore += score;
+          totalPointsPossible += assignment.points_possible;
+        }
+      });
+      results.push({
+        id: learner.id,
+        avg: totalPointsPossible ? (totalScore / totalPointsPossible) : 0,
+        scores: learner.scores
+      });
+    });
+  } catch (error) {
+    console.error("Error processing data:", error.message);
+  } 
+    return results;
+}
+// Execute the function with sample data
+const learnerData = getLearnerData(courseInfo, assignmentGroup, learnerSubmissions);
+console.log(learnerData);
+
+
+// Note: The third assignment's due date is in the future relative to the current date.
+// Therefore, it will not be included in the average or the keyed dictionary of scores.
