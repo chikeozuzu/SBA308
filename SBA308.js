@@ -90,3 +90,4 @@ const learnerSubmissions = [
     }
   }
 ];
+// Main Function
